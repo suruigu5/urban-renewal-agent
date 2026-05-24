@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Urban Renewal Vision Agent</title>
+
+  <style>
+
+    body {
+
+      margin: 0;
+
+      font-family: Arial, sans-serif;
+
+      background: #111;
+
+      color: #eee;
+
+    }
+
+    .container {
+
+      max-width: 900px;
+
+      margin: 0 auto;
+
+      padding: 40px 20px;
+
+    }
+
+    h1 {
+
+      font-size: 32px;
+
+      margin-bottom: 8px;
+
+    }
+
+    .subtitle {
+
+      color: #aaa;
+
+      margin-bottom: 30px;
+
+    }
+
+    input {
+
+      width: 100%;
+
+      padding: 14px;
+
+      font-size: 16px;
+
+      border: none;
+
+      border-radius: 8px;
+
+      margin-bottom: 20px;
+
+    }
+
+    .buttons {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+
+      gap: 12px;
+
+      margin-bottom: 24px;
+
+    }
+
+    button {
+
+      padding: 14px;
+
+      border: 1px solid #777;
+
+      background: #222;
+
+      color: white;
+
+      border-radius: 8px;
+
+      cursor: pointer;
+
+      font-size: 15px;
+
+    }
+
+    button:hover {
+
+      background: #444;
+
+    }
+
+    .result {
+
+      background: #1b1b1b;
+
+      border-left: 4px solid #ccc;
+
+      padding: 22px;
+
+      border-radius: 8px;
+
+      line-height: 1.8;
+
+      white-space: pre-line;
+
+      min-height: 180px;
+
+    }
+
+    .tag {
+
+      color: #999;
+
+      font-size: 14px;
+
+      margin-bottom: 10px;
+
+    }
+
+    footer {
+
+      margin-top: 30px;
+
+      color: #777;
+
+      font-size: 13px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Urban Renewal Vision Agent</h1>
+
+    <div class="subtitle">
+
+      쇠퇴한 도시를 다시 읽고, 미래 도시재생 전략으로 번역하는 AI Agent
+
+    </div>
+
+    <input id="siteInput" placeholder="분석할 장소를 입력하세요. 예: 군산 원도심, 일산 1기 신도시, 홍대 노후 상권" />
+
+    <div class="buttons">
+
+      <button onclick="generate('site')">Site Analysis</button>
+
+      <button onclick="generate('memory')">Urban Memory</button>
+
+      <button onclick="generate('industry')">Future Industry</button>
+
+      <button onclick="generate('renewal')">Renewal Strategy</button>
+
+      <button onclick="generate('video')">Video Prompt</button>
+
+    </div>
+
+    <div class="result" id="result">
+
+      <div class="tag">AI Output</div>
+
+      장소를 입력한 뒤 버튼을 누르면 도시재생 분석 결과가 생성됩니다.
+
+    </div>
+
+    <footer>
+
+      Concept: 도시재생은 철거가 아니라, 기억을 다시 작동시키는 일이다.
+
+    </footer>
+
+  </div>
+
+  <script>
+
+    function generate(type) {
+
+      const site = document.getElementById("siteInput").value || "군산 원도심";
+
+      const result = document.getElementById("result");
+
+      const outputs = {
+
+        site: `
+
+[Site Analysis]
+
+${site}은 단순히 낙후된 공간이 아니라, 산업 구조와 생활 방식의 변화 속에서 기능을 잃어간 도시 공간으로 볼 수 있다.
+
+이 지역의 문제는 오래된 건물 자체보다, 사람들이 머물고 이동하고 소비하던 방식이 더 이상 작동하지 않는다는 데 있다.
+
+따라서 분석의 핵심은 건물을 철거할 것인가가 아니라, 이 장소가 다시 어떤 도시적 역할을 가질 수 있는가를 읽는 것이다.
+
+        `,
+
+        memory: `
+
+[Urban Memory]
+
+${site}에는 과거의 산업, 생활, 상권, 사람들의 이동 방식이 층처럼 남아 있다.
+
+도시재생에서 중요한 것은 이 기억을 지우는 것이 아니라, 현재의 삶과 다시 연결시키는 것이다.
+
+기억이 사라진 도시는 새로워 보일 수는 있지만, 사람들에게 오래 머물 이유를 주기는 어렵다.
+
+        `,
+
+        industry: `
+
+[Future Industry]
+
+${site}의 미래 가능성은 단순한 상업 개발보다, 새로운 산업과 지역 생활이 결합될 때 더 강하게 나타난다.
+
+AI, 친환경 에너지, 로컬 생산, 청년 창업, 문화 콘텐츠는 쇠퇴한 도시가 다시 작동할 수 있는 새로운 기반이 될 수 있다.
+
+중요한 것은 산업을 외부에서 가져오는 것이 아니라, 지역의 기억과 연결되는 방식으로 재구성하는 것이다.
+
+        `,
+
+        renewal: `
+
+[Renewal Strategy]
+
+${site}의 도시재생은 철거와 재건축 중심이 아니라, 기존 공간을 다시 사용할 수 있게 만드는 점진적 전략으로 접근해야 한다.
+
+빈 건물은 커뮤니티 공간, 청년 작업실, 로컬 마켓, 전시 공간으로 전환될 수 있으며, 거리와 보행 공간은 사람들이 다시 머무는 장소가 되어야 한다.
+
+도시재생의 목표는 새로운 건물을 세우는 것이 아니라, 사람들이 다시 돌아오고 싶어지는 도시의 이유를 만드는 것이다.
+
+        `,
+
+        video: `
+
+[Video Prompt]
+
+5초 도시재생 시네마틱 영상.
+
+0-1초:
+
+쇠퇴한 거리와 비어 있는 건물의 정적인 장면, 차가운 회색 톤.
+
+1-3초:
+
+오래된 벽, 닫힌 상점, 지나가는 사람의 느린 움직임을 보여주며 도시의 기억과 멈춘 시간을 표현한다.
+
+3-4초:
+
+작은 빛이 빈 공간 안으로 들어오고, 사람이 멈춰 서서 공간을 바라본다.
+
+4-5초:
+
+화면이 어두워지며 자막이 나타난다.
+
+자막:
+
+“쇠퇴한 도시는 끝난 공간이 아니라,
+
+다시 읽혀야 할 미래의 장소이다.”
+
+        `
+
+      };
+
+      result.innerHTML = `<div class="tag">AI Output · ${site}</div>${outputs[type]}`;
+
+    }
+
+  </script>
+
+</body>
+
+</html>
